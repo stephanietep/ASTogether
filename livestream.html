@@ -107,7 +107,7 @@ if(liveCalendarLink){
   const calendarTitle='Holy Matrimony of Andy & Stephanie';
   const calendarDates='20270130T030000Z/20270130T060000Z';
   const calendarLocation='https://www.youtube.com/live/ua9SnMCQJ2A';
-  const calendarDescription='Join us online for the holy matrimony ceremony.';
+  const calendarDescription='Join us online for the wedding ceremony.';
   liveCalendarLink.href='https://calendar.google.com/calendar/render?action=TEMPLATE'
     +'&text='+encodeURIComponent(calendarTitle)
     +'&dates='+calendarDates
@@ -128,11 +128,23 @@ if(wishOnlyForm){
     button.disabled=true;
     status.textContent='Sending your wishes…';
     try{
-      const body=new URLSearchParams({...values,action:'submit'});
+      const body=new URLSearchParams({...values,action:'wish'});
       await fetch(appsScriptUrl,{method:'POST',mode:'no-cors',body});
       status.textContent='Thank you for your warm wishes!';
       wishOnlyForm.reset();
-      window.setTimeout(()=>window.location.reload(),1800);
+      const card=document.createElement('article');
+      card.className='wish-card';
+      const message=document.createElement('p');
+      message.className='wish-message';
+      message.textContent=values.message;
+      const author=document.createElement('span');
+      author.className='wish-author';
+      author.textContent=values.fullName;
+      card.append(message,author);
+      const list=document.querySelector('#wishesList');
+      const empty=list.querySelector('.empty-wishes');
+      if(empty) empty.remove();
+      list.prepend(card);
     }catch(error){
       status.textContent='Unable to send your wishes right now. Please try again.';
     }finally{
