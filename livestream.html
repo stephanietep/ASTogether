@@ -21,6 +21,12 @@
 .gift-account .copy-button{cursor:pointer}
 .legacy-copy-bank{display:none!important}
 @media(max-width:700px){.gift-details{grid-template-columns:1fr}.gift-account{padding:25px 22px}.gift-intro{margin-bottom:30px}}
+
+.wishes-form{max-width:620px;margin:42px auto 0;display:grid;gap:18px}
+.wishes-form label{display:grid;gap:9px;font:500 9px 'DM Sans',Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.wishes-form input,.wishes-form textarea{width:100%;padding:14px 15px;border:1px solid rgba(45,57,49,.22);background:transparent;color:var(--ink,#29352f);font:400 14px/1.5 'DM Sans',Arial,sans-serif;letter-spacing:0;resize:vertical}
+.wishes-form input:focus,.wishes-form textarea:focus{outline:1px solid var(--sage,#788575);border-color:var(--sage,#788575)}
+.wishes-form .button-solid{justify-self:center;min-width:210px}
 </style>
 
 <!-- WhatsApp and social media link preview -->
@@ -45,10 +51,17 @@
 <section class="intro section-pad" id="invitation"><div class="memory-slideshow" aria-label="Prewedding photo gallery"><div class="memory-slideshow-label">ANDY &amp; STEPHANIE · #ASTogether</div></div><div class="intro-inner reveal"><p class="script">Together with our families</p><h2>We invite you to<br>celebrate our <em>beginning.</em></h2><p class="body-copy">With grateful hearts, we invite you to witness and celebrate the beginning of our journey as husband and wife.</p><p class="verse">“Unless the Lord builds the house, the builders labor in vain.”<br><small>PSALM 127:1</small></p></div></section>
 <section class="couple section-pad"><div class="couple-feature-heading">The Groom &amp; The Bride</div><div class="couple-feature"><div class="couple-feature-photo" role="img" aria-label="Andy and Stephanie together"></div><div class="couple-feature-caption"><h2 class="couple-full-names"><span>Andy Surya Tandrawijaya</span><i>&</i><span>Stephanie Vanessa Widyawati</span></h2><div class="couple-parents"><p><span>THE GROOM</span>The Second Son of<br><b>Mr. Surianto Tan (†)</b><br>& <b>Mrs. Lisiauwati</b></p><p><span>THE BRIDE</span>The First Daughter of<br><b>Mr. Albert Widjaja</b><br>& <b>Mrs. Lilies Purnomo</b></p></div></div></div></section>
 <section class="countdown section-pad"><div class="countdown-bg"></div><div class="countdown-content reveal"><p class="script">The day is almost here</p><h2>Until forever</h2><div class="timer" aria-live="off"><div><strong id="days">---</strong><span>DAYS</span></div><b>:</b><div><strong id="hours">--</strong><span>HOURS</span></div><b>:</b><div><strong id="minutes">--</strong><span>MINUTES</span></div><b>:</b><div><strong id="seconds">--</strong><span>SECONDS</span></div></div><p class="countdown-date">SATURDAY, 30 JANUARY 2027</p><a class="countdown-save-date" id="countdownCalendarLink" target="_blank" rel="noopener">＋ SAVE THE DATE</a></div></section>
-<section class="event section-pad" id="details"><div class="event-heading reveal"><p class="script">Join us for</p><h2>A day filled<br>with <em>meaning.</em></h2></div><div class="event-cards event-cards-single"><article class="event-card reveal event-card-venue"><h3>Holy Matrimony</h3><p class="event-place">Live Streaming</p><p class="event-time">Saturday, 30 January 2027 · 10.00 WIB</p><p class="event-time">Join us virtually as we celebrate this special moment.</p><a class="button-outline event-map-button" href="https://intip.in/HolyMatrimonyofAndyandStephanie" target="_blank" rel="noopener">WATCH LIVE ON YOUTUBE ↗</a></article></div></section>
+<section class="event section-pad" id="details"><div class="event-heading reveal"><p class="script">Join us for</p><h2>A day filled<br>with <em>meaning.</em></h2></div><div class="event-cards event-cards-single"><article class="event-card reveal event-card-venue"><h3>Holy Matrimony</h3><p class="event-place">Live Streaming</p><p class="event-time">Saturday, 30 January 2027 · 10.00 WIB</p><p class="event-time">Join us virtually as we celebrate this special moment.</p><a class="button-outline event-map-button" href="https://www.youtube.com/live/ua9SnMCQJ2A" target="_blank" rel="noopener">WATCH LIVE ON YOUTUBE ↗</a></article></div></section>
 
-<section class="wishes section-pad"><div class="wishes-head"><div><p class="script">A little love goes a long way</p><h2>Wedding <em>wishes.</em></h2></div><p class="wishes-caption">Messages from our favourite people</p></div><div id="wishesList" class="wishes-list"><p class="empty-wishes">Your warm wishes will appear here.</p></div></section>
-<section class="gift section-pad"><div class="gift-inner reveal"><h2>Wanna give us<br>some <em>gifts?</em></h2><p class="gift-subtitle">Your presence is the greatest gift.</p><p class="body-copy gift-intro">Your love and prayers are already more than enough for us. However, if you would like to express your love through a gift, you may find our bank details below. We would be truly grateful for your kindness, which would make our special day even more meaningful.</p><div class="gift-details"><div class="gift-account"><span>BANK CENTRAL ASIA</span><strong>Andy Surya Tandrawijaya</strong><p class="account-number">1302236032</p><button class="copy-button" type="button" data-copy-account="1302236032">COPY ACCOUNT NUMBER</button></div><div class="gift-account"><span>BANK CENTRAL ASIA</span><strong>Stephanie Vanessa Widyawati</strong><p class="account-number">6720400411</p><button class="copy-button" type="button" data-copy-account="6720400411">COPY ACCOUNT NUMBER</button></div></div><button id="copyBank" class="legacy-copy-bank" type="button" aria-hidden="true" tabindex="-1">COPY</button></div></section>
+<section class="wishes section-pad"><div class="wishes-head"><div><p class="script">A little love goes a long way</p><h2>Wedding <em>wishes.</em></h2></div><p class="wishes-caption">Messages from our favourite people</p></div><div id="wishesList" class="wishes-list"><p class="empty-wishes">Your warm wishes will appear here.</p></div>
+<form id="wishOnlyForm" class="wishes-form">
+  <label>YOUR NAME<input name="fullName" type="text" autocomplete="name" placeholder="Your name" required maxlength="100"></label>
+  <label>YOUR WISHES &amp; PRAYERS<textarea name="message" rows="3" maxlength="700" placeholder="Leave a note for the happy couple..." required></textarea></label>
+  <button class="button-solid" type="submit"><span>SUBMIT WISHES</span><span>↗</span></button>
+  <p id="wishFormStatus" class="form-status" role="status"></p>
+</form>
+</section>
+<section class="gift section-pad"><div class="gift-inner reveal"><h2>Wanna give us<br>some <em>gifts?</em></h2><p class="body-copy gift-intro">Your love and prayers are already more than enough for us. However, if you would like to express your love through a gift, you may find our bank details below. We would be truly grateful for your kindness, which would make our special day even more meaningful.</p><div class="gift-details"><div class="gift-account"><span>BANK CENTRAL ASIA</span><strong>Andy Surya Tandrawijaya</strong><p class="account-number">1302236032</p><button class="copy-button" type="button" data-copy-account="1302236032">COPY ACCOUNT NUMBER</button></div><div class="gift-account"><span>BANK CENTRAL ASIA</span><strong>Stephanie Vanessa Widyawati</strong><p class="account-number">6720400411</p><button class="copy-button" type="button" data-copy-account="6720400411">COPY ACCOUNT NUMBER</button></div></div><button id="copyBank" class="legacy-copy-bank" type="button" aria-hidden="true" tabindex="-1">COPY</button></div></section>
 <section class="photo-gallery section-pad" id="gallery">
   <div class="gallery-heading reveal">
     <p class="script">A collection of memories</p>
@@ -88,6 +101,46 @@
 
 <script src="config.js"></script><script src="app.js"></script><script src="slideshow.js"></script><script src="assets/music.js"></script>
 <script>
+
+const liveCalendarLink=document.querySelector('#countdownCalendarLink');
+if(liveCalendarLink){
+  const calendarTitle='Holy Matrimony of Andy & Stephanie';
+  const calendarDates='20270130T030000Z/20270130T060000Z';
+  const calendarLocation='https://www.youtube.com/live/ua9SnMCQJ2A';
+  const calendarDescription='Join us online for the wedding ceremony.';
+  liveCalendarLink.href='https://calendar.google.com/calendar/render?action=TEMPLATE'
+    +'&text='+encodeURIComponent(calendarTitle)
+    +'&dates='+calendarDates
+    +'&details='+encodeURIComponent(calendarDescription)
+    +'&location='+encodeURIComponent(calendarLocation);
+}
+
+
+const wishOnlyForm=document.querySelector('#wishOnlyForm');
+if(wishOnlyForm){
+  wishOnlyForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const status=document.querySelector('#wishFormStatus');
+    const button=wishOnlyForm.querySelector('button[type="submit"]');
+    const values=Object.fromEntries(new FormData(wishOnlyForm).entries());
+    const appsScriptUrl=window.WEDDING_CONFIG?.appsScriptUrl;
+    if(!appsScriptUrl){status.textContent='Unable to send your wishes right now. Please try again later.';return;}
+    button.disabled=true;
+    status.textContent='Sending your wishes…';
+    try{
+      const body=new URLSearchParams({...values,action:'submit'});
+      await fetch(appsScriptUrl,{method:'POST',mode:'no-cors',body});
+      status.textContent='Thank you for your warm wishes!';
+      wishOnlyForm.reset();
+      window.setTimeout(()=>window.location.reload(),1800);
+    }catch(error){
+      status.textContent='Unable to send your wishes right now. Please try again.';
+    }finally{
+      button.disabled=false;
+    }
+  });
+}
+
 document.querySelectorAll('[data-copy-account]').forEach(button=>{button.addEventListener('click',async()=>{const account=button.dataset.copyAccount,original=button.textContent;try{await navigator.clipboard.writeText(account);button.textContent='COPIED!';}catch(error){button.textContent='COPY FAILED';}window.setTimeout(()=>{button.textContent=original;},2000);});});
 (() => {
   const slides = [...document.querySelectorAll('.gallery-slideshow img')];
